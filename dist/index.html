@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#182d32" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23182d32'/%3E%3Cpath d='M32 9c4 10 10 12 19 10-2 9 0 15 8 21-9 2-14 7-16 17-6-8-12-10-21-7 2-9 0-15-8-21 9-2 14-7 18-20Z' fill='%23e9c677'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%2382b570'/%3E%3C/svg%3E" />
+  <title>Meadowmere — a little life, your way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Meadowmere home"><span class="brand-mark">✿</span><span>meadow<span class="brand-light">mere</span></span></a>
+      <div class="top-meta"><span class="weather"><i>☀</i> <b id="weather">Clear skies</b></span><span class="divider"></span><span class="season"><span id="season-icon">🌱</span><b id="season">SPRING</b><span id="day">DAY 1</span></span></div>
+      <div class="wallet"><span class="coin">¢</span><span id="money">240</span></div>
+      <button class="icon-btn menu-trigger" id="menu-open" aria-label="Open menu">☰</button>
+    </header>
+    <section class="stage-wrap">
+      <canvas id="game" width="960" height="600" aria-label="Meadowmere game world"></canvas>
+      <div id="toast" class="toast"></div>
+      <div class="location-tag"><span class="loc-dot"></span><span id="location">WILLOW FARM</span></div>
+      <div class="clock-card"><span class="clock-icon">◷</span><div><b id="clock">6:00 AM</b><small id="time-note">A fresh morning</small></div></div>
+      <div class="mobile-pad" id="mobile-pad" aria-label="Movement controls">
+        <button data-dir="up" class="pad up">▲</button><button data-dir="left" class="pad left">◀</button><button data-dir="down" class="pad down">▼</button><button data-dir="right" class="pad right">▶</button>
+      </div>
+      <div class="mobile-action"><button id="mobile-action" aria-label="Use selected tool">✦</button><span>USE</span></div>
+      <button type="button" class="interaction-hint" id="hint" aria-label="Interact"><span>Ｅ</span><b>Interact</b></button>
+      <div class="sleep-overlay" id="sleep-overlay"><div class="sleep-card"><span>☾</span><b>Rest until morning?</b><small>Your day will end and crops will grow.</small><div><button id="sleep-cancel" class="soft-btn">Not yet</button><button id="sleep-confirm" class="primary-btn">Good night</button></div></div></div>
+    </section>
+    <footer class="bottom-bar">
+      <div class="tool-label"><span class="tiny-spark">✦</span><span>YOUR POCKETS</span></div>
+      <div class="hotbar" id="hotbar"></div>
+      <div class="footer-actions"><button class="action-link" id="bag-open"><span>▤</span> Bag <kbd>I</kbd></button><button class="action-link" id="map-open"><span>⌖</span> Map <kbd>M</kbd></button></div>
+    </footer>
+    <div class="help-row"><span><kbd>WASD</kbd> move</span><span><kbd>SPACE</kbd> use tool</span><span><kbd>E</kbd> talk / interact</span><span class="help-right">Take it at your own pace <span>♡</span></span></div>
+    <section class="mobile-toolbar" id="mobile-toolbar"><button id="m-bag">▤<small>Bag</small></button><button id="m-map">⌖<small>Map</small></button><button id="m-menu">☰<small>More</small></button></section>
+  </main>
+  <div class="modal-backdrop" id="modal-backdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"><button class="close-modal" id="modal-close" aria-label="Close">×</button><div id="modal-content"></div></section></div>
+  <div class="start-screen" id="start-screen"><div class="start-art"><div class="sun-disc"></div><span class="hill hill-back"></span><span class="hill hill-front"></span><div class="start-house">⌂</div><div class="start-flower f1">✿</div><div class="start-flower f2">✿</div><div class="start-flower f3">✿</div></div><div class="start-copy"><span class="eyebrow">A LITTLE WORLD, ALL YOURS</span><h1>Meadow<span>mere</span></h1><p>Grow a garden. Find your people.<br>See where the day takes you.</p><button id="start-button" class="primary-btn">Come on in <span>→</span></button><small>Your story has no wrong turns.</small></div><div class="start-bottom">✿ &nbsp; A cozy place to call your own &nbsp; ✿</div></div>
+  <script src="game.js"></script>
+</body>
+</html>
